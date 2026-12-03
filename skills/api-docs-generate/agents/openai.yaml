@@ -1,0 +1,4 @@
+interface:
+  display_name: "API Docs Generate"
+  short_description: "Generate one Markdown file per API endpoint"
+  default_prompt: "Use $api-docs-generate to turn this API specification into one standardized Markdown file per endpoint."
