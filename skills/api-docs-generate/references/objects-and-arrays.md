@@ -12,6 +12,8 @@
 - 路径：`/api/products/batch-settings`
 - 请求方法：POST
 - 请求格式：`application/json`
+- 权限：`PRODUCT_UPDATE`
+- 对接状态：✅
 
 ## 入参
 
@@ -81,6 +83,8 @@
 - 路径：`/api/products/stock/batch`
 - 请求方法：POST
 - 请求格式：`application/json`
+- 权限：`PRODUCT_STOCK_VIEW`
+- 对接状态：未对接
 
 ## 入参
 

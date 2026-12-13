@@ -21,6 +21,8 @@ npx skills add QDyanbing/api-docs-generate
 - 描述：返回服务是否可用。
 - 路径：`/api/health`
 - 请求方法：GET
+- 权限：-
+- 对接状态：待确认
 
 ## 出参
 
