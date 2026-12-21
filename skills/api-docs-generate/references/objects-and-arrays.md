@@ -19,12 +19,12 @@
 
 | 字段 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `items` | object[] | 是 | 商品列表，至少 1 项 |
+| `items` | object[] | 是 | 商品列表 |
 | `items[].id` | number | 是 | 商品 ID |
 | `items[].settings` | object | 否 | 商品信息 |
 | `items[].settings.name` | string | 是 | 商品名称 |
-| `items[].settings.tags` | string[] | 否 | 商品标签，传 `[]` 清空 |
-| `items[].settings.variants` | object[] | 否 | 变体列表，可传 `[]` |
+| `items[].settings.tags` | string[] | 否 | 商品标签 |
+| `items[].settings.variants` | object[] | 否 | 变体列表 |
 | `items[].settings.variants[].sku` | string | 是 | 变体 SKU |
 
 ```json
@@ -51,7 +51,7 @@
 | `data.results` | object[] | 是 | 商品处理结果列表 |
 | `data.results[].id` | number | 是 | 商品 ID |
 | `data.results[].ok` | boolean | 是 | 是否成功 |
-| `data.results[].error` | object | 是 | 失败原因，成功时为 `null` |
+| `data.results[].error` | object | 是 | 失败原因 |
 | `data.results[].error.code` | string | 是 | 错误码 |
 | `data.results[].error.message` | string | 是 | 错误信息 |
 
@@ -90,7 +90,7 @@
 
 | 字段 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `$` | string[] | 是 | SKU 列表，至少 1 项 |
+| `$` | string[] | 是 | SKU 列表 |
 
 ```json
 ["S-101-WHITE", "S-102-BLACK"]
@@ -100,10 +100,10 @@
 
 | 字段 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `$` | object[] | 是 | 库存列表，无匹配时为 `[]` |
+| `$` | object[] | 是 | 库存列表 |
 | `$[].sku` | string | 是 | 商品 SKU |
 | `$[].quantity` | number | 是 | 库存数量 |
-| `$[].warehouseCodes` | string[] | 是 | 仓库编码列表，未分配时为 `[]` |
+| `$[].warehouseCodes` | string[] | 是 | 仓库编码列表 |
 
 ```json
 [
@@ -117,8 +117,8 @@
 
 | 字段 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `quantities` | object | 是 | 按仓库编码分组的库存，仅返回有数据的仓库 |
-| `quantities.{key}` | number[][] | 否 | 库存矩阵，外层按货区、内层按货架排列 |
+| `quantities` | object | 是 | 按仓库编码分组的库存 |
+| `quantities.{key}` | number[][] | 否 | 仓库内各货区、货架的库存量 |
 
 ```json
 {

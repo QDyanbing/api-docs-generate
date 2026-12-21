@@ -35,8 +35,8 @@
 
 | 请求方法 | 接口路径 | 方向 | 问题字段 | 问题 |
 | --- | --- | --- | --- | --- |
-| POST | `/api/widgets` | 入参 | `uuid` | 该字段用于引用模块，字段名应体现资源及定位方式，例如 `moduleUuid` |
-| GET | `/api/widgets/{widgetUuid}` | 出参 | `data.moduleUuid` | 只返回模块 UUID，应提供 `data.module` 关联对象 |
-| GET | `/api/widgets` | 出参 | `data.records[].moduleUuids`、`data.records[].moduleNames` | 分别返回 UUID 数组和名称数组，应提供 `data.records[].modules` 关联对象数组 |
+| POST | `/api/widgets` | 入参 | `uuid` | 字段表示模块 UUID，容易与组件自身的 UUID 混淆 |
+| GET | `/api/widgets/{widgetUuid}` | 出参 | `data.moduleUuid` | 只返回模块 UUID，无法从响应中读取模块名称 |
+| GET | `/api/widgets` | 出参 | `data.records[].moduleUuids`、`data.records[].moduleNames` | 模块 UUID 和名称分属两个数组，调用方需自行匹配 |
 | GET | `/api/widgets/{widgetUuid}/edit` | 出参 | `data.module.name`、`data.module.status` | `data.module` 已返回 `uuid`，仍缺少名称与状态字段 |
 | GET | `/api/widgets/{widgetUuid}/related` | 出参 | `data.modules` | 待确认。现有示例只有空数组，缺少元素模型 |
