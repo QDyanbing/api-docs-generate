@@ -29,6 +29,17 @@
 }
 ```
 
+## 级联路径核验
+
+假设部门选择按末级编码提交，回显完整路径。按实际关联类型核对数组层数。
+
+| 场景 | 入参 | 出参 | 节点标识 |
+| --- | --- | --- | --- |
+| 单选 | `departmentCode`，string | `data.department`，object[] | `data.department[].departmentCode` |
+| 多选 | `departmentCodes`，string[] | `data.departments`，object[][] | `data.departments[][].departmentCode` |
+
+单选返回两个节点表示路径有两层。多选时检查每条路径末级编码与提交值的对应关系，保留项目实际字段名。若不同层的节点类型不同，分别核对各层的标识和名称。
+
 ## 整批文档核验汇总示例
 
 整批文档处理完成后，直接在最终聊天回复中用下表汇总发现的问题。字段路径沿用文档中的写法。缺少整个关联字段时，列出预期的字段路径，并说明实际响应提供了哪些信息。

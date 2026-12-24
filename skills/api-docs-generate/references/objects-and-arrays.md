@@ -113,7 +113,56 @@
 ```
 ````
 
-## 动态键和多维数组
+## 动态键与不同类型的回答
+
+同一题目的提交值和回显值可有不同结构。以下为字段表与示例片段。
+
+### 入参
+
+| 字段 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| `questionId` | string | 是 | 题目标识 |
+| `answer` | string 或 string[] | 是 | 题目回答 |
+
+文本题
+
+```json
+{ "questionId": "q1", "answer": "上海" }
+```
+
+多选题
+
+```json
+{ "questionId": "q2", "answer": ["o1", "o2"] }
+```
+
+### 出参
+
+| 字段 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| `data` | object | 是 | 问卷答案 |
+| `data.answers` | object[] | 是 | 回答列表 |
+| `data.answers[].{questionId}` | string 或 object[] | 是 | 题目回答 |
+| `data.answers[].{questionId}[].value` | string | 是 | 选项标识 |
+| `data.answers[].{questionId}[].label` | string | 是 | 选项名称 |
+
+```json
+{
+  "data": {
+    "answers": [
+      { "q1": "上海" },
+      {
+        "q2": [
+          { "value": "o1", "label": "邮件" },
+          { "value": "o2", "label": "短信" }
+        ]
+      }
+    ]
+  }
+}
+```
+
+## 多维数组
 
 | 字段 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
